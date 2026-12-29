@@ -1,0 +1,1175 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAYLUX — Mini ALLDAY PROJECT | Official Website</title>
+  <meta name="description" content="Official website for DAYLUX — Mini ALLDAY PROJECT. Your new generation of pop." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Futuristic Display + Clean Sans + Cyber Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#05070B',
+            midnight: '#0B0F17',
+            ice: '#7DD3FC',
+            iceLight: '#BAE6FD',
+            iceBright: '#38BDF8',
+            chrome: '#E2E8F0',
+            chromeMid: '#CBD5E1',
+            chromeDark: '#94A3B8',
+          },
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['Space Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #05070B;
+      --bg-midnight: #0B0F17;
+      --ice: #7DD3FC;
+      --ice-glow: rgba(125, 211, 252, 0.35);
+      --chrome-grad: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 28%, #64748B 50%, #E2E8F0 75%, #7DD3FC 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(125, 211, 252, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 25%, rgba(226, 232, 240, 0.10), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.10), transparent 42%);
+    }
+
+    /* Subtle Y2K Perspective Grid Overlay */
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.045) 1px, transparent 1px);
+      background-size: 46px 46px;
+    }
+
+    /* Glossy Chrome Text */
+    .chrome-text {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 32%, #94A3B8 52%, #FFFFFF 76%, #7DD3FC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.28));
+    }
+
+    /* Glassmorphic Y2K Card */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(11, 15, 23, 0.72));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(226, 232, 240, 0.2);
+      box-shadow:
+        0 18px 40px -20px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(125, 211, 252, 0.55);
+      box-shadow:
+        0 20px 50px -20px rgba(56, 189, 248, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    /* Glossy Chrome Button */
+    .btn-chrome {
+      background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 45%, #BAE6FD 100%);
+      color: #05070B;
+      box-shadow:
+        0 0 24px rgba(125, 211, 252, 0.32),
+        inset 0 2px 2px rgba(255, 255, 255, 0.9);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-chrome:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 34px rgba(125, 211, 252, 0.58),
+        inset 0 2px 2px rgba(255, 255, 255, 1);
+    }
+
+    .btn-outline-ice {
+      background: rgba(125, 211, 252, 0.08);
+      border: 1px solid rgba(186, 230, 253, 0.45);
+      color: #E2E8F0;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-ice:hover {
+      background: rgba(125, 211, 252, 0.2);
+      border-color: #7DD3FC;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* Floating & Twinkle Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(4deg); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes spinVinyl {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 22%; }
+      50% { height: 95%; }
+    }
+
+    .animate-float { animation: floatSlow 6.5s ease-in-out infinite; }
+    .animate-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+    .animate-marquee { display: flex; width: max-content; animation: marquee 26s linear infinite; }
+    .animate-vinyl { animation: spinVinyl 12s linear infinite; }
+    .vinyl-paused { animation-play-state: paused; }
+
+    .eq-bar {
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #FFFFFF, #7DD3FC);
+      height: 24%;
+      transition: height 0.2s ease;
+    }
+    .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite 0.0s; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.55s ease-in-out infinite 0.15s; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.72s ease-in-out infinite 0.3s; }
+    .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.6s ease-in-out infinite 0.1s; }
+    .eq-playing .eq-bar:nth-child(5) { animation: eqBounce 0.78s ease-in-out infinite 0.22s; }
+
+    /* Holographic Cover Shimmer */
+    .holo-surface {
+      background: linear-gradient(130deg,
+        #0B0F17 0%,
+        #1E293B 25%,
+        rgba(125, 211, 252, 0.55) 45%,
+        #E2E8F0 52%,
+        #334155 72%,
+        #05070B 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .holo-surface::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.45) 48%, transparent 72%);
+      transform: translateX(-100%);
+      transition: transform 0.9s ease;
+    }
+
+    .holo-surface:hover::after {
+      transform: translateX(100%);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Chrome Orb */
+    .chrome-orb {
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 28%, #FFFFFF 0%, #CBD5E1 26%, #475569 58%, #0B0F17 92%);
+      box-shadow: inset -6px -8px 18px rgba(0, 0, 0, 0.7), 0 0 36px rgba(125, 211, 252, 0.25);
+    }
+  </style>
+</head>
+<body class="cyber-grid antialiased selection:bg-ice selection:text-obsidian">
+
+  <!-- Ambient Twinkling Starfield Container (populated by JS) -->
+  <div id="starfield" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. STICKY GLASSMORPHIC NAVIGATION
+  ========================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3">
+    <nav class="max-w-7xl mx-auto glass-card rounded-full px-4 sm:px-6 py-3 flex items-center justify-between">
+      <!-- Brand Logo (Custom Inline SVG Chrome Wordmark) -->
+      <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="45%" stop-color="#BAE6FD"/>
+              <stop offset="100%" stop-color="#64748B"/>
+            </linearGradient>
+          </defs>
+          <path d="M20 2L24.5 15.5L38 20L24.5 24.5L20 38L15.5 24.5L2 20L15.5 15.5L20 2Z" fill="url(#logoGrad)" stroke="#FFFFFF" stroke-width="0.8"/>
+          <circle cx="20" cy="20" r="4" fill="#05070B"/>
+        </svg>
+        <div class="leading-none">
+          <span class="font-display font-black tracking-[0.18em] text-base sm:text-lg chrome-text block">DAYLUX</span>
+          <span class="font-mono text-[9px] tracking-[0.22em] text-iceLight/80 uppercase block">Mini ALLDAY</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden lg:flex items-center gap-6 text-xs font-mono uppercase tracking-[0.16em] text-chromeMid">
+        <a href="#home" class="hover:text-white transition-colors">Home</a>
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#members" class="hover:text-white transition-colors">Members</a>
+        <a href="#cover" class="hover:text-white transition-colors">Cover</a>
+        <a href="#solo" class="hover:text-white transition-colors">Solo</a>
+        <a href="#schedule" class="hover:text-white transition-colors">Schedule</a>
+        <a href="#gallery" class="hover:text-white transition-colors">Gallery</a>
+      </div>
+
+      <!-- Right Action + Mobile Hamburger -->
+      <div class="flex items-center gap-2">
+        <button id="openConfigHelp" class="hidden sm:inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[11px] font-mono uppercase tracking-wider btn-outline-ice">
+          <span>✦</span> Edit Info
+        </button>
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-full btn-outline-ice" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path id="menuIconPath" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 glass-card rounded-3xl p-4">
+      <div class="flex flex-col gap-1 font-mono text-xs uppercase tracking-[0.16em]">
+        <a href="#home" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10">01 — Home</a>
+        <a href="#about" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10">02 — About DAYLUX</a>
+        <a href="#members" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10">03 — Members</a>
+        <a href="#cover" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10">04 — Group Cover: WICKED</a>
+        <a href="#solo" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10">05 — Solo Projects</a>
+        <a href="#schedule" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10">06 — Schedule</a>
+        <a href="#gallery" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10">07 — Gallery</a>
+        <button id="openConfigHelpMobile" class="mt-2 px-4 py-3 rounded-2xl btn-chrome text-center font-bold">✦ How to Edit Info</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- =========================================================
+         2. HOME (HERO SECTION)
+    ========================================================== -->
+    <section id="home" class="relative min-h-screen flex flex-col justify-center pt-28 pb-12 overflow-hidden">
+      <!-- Floating Y2K Chrome Orbs -->
+      <div class="chrome-orb w-24 h-24 sm:w-36 sm:h-36 absolute top-28 -left-8 sm:left-10 opacity-75 animate-float pointer-events-none"></div>
+      <div class="chrome-orb w-16 h-16 sm:w-28 sm:h-28 absolute bottom-28 right-4 sm:right-16 opacity-65 animate-float pointer-events-none" style="animation-delay: -2.5s;"></div>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 text-center relative z-10">
+        <!-- Project Pill Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card mb-6">
+          <span class="w-2 h-2 rounded-full bg-ice animate-pulse"></span>
+          <span id="heroTag" class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-iceLight">Mini ALLDAY PROJECT • Official Debut Era</span>
+        </div>
+
+        <!-- Large Chrome Wordmark Badge -->
+        <div class="mb-4 flex justify-center">
+          <svg class="w-14 h-14 sm:w-20 sm:h-20 animate-twinkle" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M40 2L47.5 32.5L78 40L47.5 47.5L40 78L32.5 47.5L2 40L32.5 32.5L40 2Z" fill="url(#heroStarGrad)" stroke="#FFFFFF" stroke-width="1"/>
+            <defs>
+              <linearGradient id="heroStarGrad" x1="0" y1="0" x2="80" y2="80">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="50%" stop-color="#7DD3FC"/>
+                <stop offset="100%" stop-color="#94A3B8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <h1 class="font-display font-black tracking-[0.14em] text-5xl sm:text-7xl md:text-8xl lg:text-9xl chrome-text leading-none mb-5">
+          DAYLUX
+        </h1>
+
+        <p id="heroWelcome" class="font-display text-sm sm:text-lg md:text-xl tracking-[0.24em] text-white uppercase mb-3">
+          WELCOME TO THE DAYLUX UNIVERSE
+        </p>
+
+        <p id="heroSubtitle" class="text-base sm:text-xl text-chromeMid max-w-xl mx-auto mb-10 font-light">
+          Your new generation of pop
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#cover" class="w-full sm:w-auto px-8 py-4 rounded-full btn-chrome font-display font-bold text-xs sm:text-sm uppercase tracking-[0.18em]">
+            Explore WICKED ✦
+          </a>
+          <a href="#members" class="w-full sm:w-auto px-8 py-4 rounded-full btn-outline-ice font-display font-semibold text-xs sm:text-sm uppercase tracking-[0.18em]">
+            Meet the Members
+          </a>
+        </div>
+
+        <!-- Cute Y2K Status Bar -->
+        <div class="mt-12 inline-flex flex-wrap items-center justify-center gap-4 px-5 py-2.5 rounded-2xl glass-card font-mono text-[11px] text-chromeMid">
+          <span>[SYS: ONLINE]</span>
+          <span class="text-ice">★</span>
+          <span>CONCEPT: Y2K FUTURISTIC POP</span>
+          <span class="text-ice">★</span>
+          <span>FIRST COVER: <strong class="text-white">WICKED</strong></span>
+        </div>
+      </div>
+
+      <!-- Y2K Marquee Ticker -->
+      <div class="mt-16 w-full border-y border-white/15 bg-white/5 backdrop-blur-md py-3 overflow-hidden">
+        <div class="animate-marquee font-display text-xs sm:text-sm tracking-[0.24em] uppercase text-iceLight">
+          <span class="mx-6">★ DAYLUX ★ MINI ALLDAY PROJECT ★ FIRST COVER: WICKED ★ 2026</span>
+          <span class="mx-6">★ YOUR NEW GENERATION OF POP ★ Y2K FUTURISTIC CONCEPT ★</span>
+          <span class="mx-6">★ DAYLUX ★ MINI ALLDAY PROJECT ★ FIRST COVER: WICKED ★ 2026</span>
+          <span class="mx-6">★ YOUR NEW GENERATION OF POP ★ Y2K FUTURISTIC CONCEPT ★</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT DAYLUX
+    ========================================================== -->
+    <section id="about" class="py-20 sm:py-28 px-5 sm:px-8 max-w-7xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.26em] text-ice">01 // Official Profile</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl chrome-text mt-2">ABOUT DAYLUX</h2>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
+        <!-- Group Introduction -->
+        <div class="md:col-span-7 glass-card rounded-3xl p-6 sm:p-8 reveal">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-iceLight">Group Introduction</span>
+            <span class="text-ice text-lg">✦</span>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">A New Era of Cyber-Pop</h3>
+          <p id="aboutIntro" class="text-chromeMid leading-relaxed text-sm sm:text-base">
+            DAYLUX is the official Mini ALLDAY PROJECT bringing together futuristic Y2K aesthetics, glossy digital fashion, and high-energy pop performance. Designed as a bold next-generation group, DAYLUX blends nostalgic 2000s sparkle with sleek modern artistry.
+          </p>
+        </div>
+
+        <!-- Group Concept -->
+        <div class="md:col-span-5 glass-card rounded-3xl p-6 sm:p-8 reveal">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-iceLight">Group Concept</span>
+            <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-ice/15 text-ice">Y2K • POP</span>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-3">Glossy Future Fashion</h3>
+          <p id="aboutConcept" class="text-chromeMid leading-relaxed text-sm sm:text-base">
+            Liquid chrome textures, starry cyber-UI visuals, icy blue glow, and confident pop-star charm define the DAYLUX visual universe.
+          </p>
+        </div>
+
+        <!-- Official Colors -->
+        <div class="md:col-span-6 glass-card rounded-3xl p-6 sm:p-8 reveal">
+          <div class="flex items-center justify-between mb-5">
+            <span class="font-mono text-xs uppercase tracking-widest text-iceLight">Official Group Colors</span>
+            <span class="font-mono text-[10px] text-chromeDark">PALETTE v1.0</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="officialColorsGrid">
+            <!-- Populated by JS from SITE_CONFIG -->
+          </div>
+        </div>
+
+        <!-- Group Identity -->
+        <div class="md:col-span-6 glass-card rounded-3xl p-6 sm:p-8 reveal flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs uppercase tracking-widest text-iceLight">Group Identity</span>
+              <span class="text-ice">✧</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">DAY = Light • LUX = Radiance</h3>
+            <p id="aboutIdentity" class="text-chromeMid leading-relaxed text-sm sm:text-base">
+              Combining the warmth of daylight with the luminous brilliance of "Lux", DAYLUX represents a bright, unstoppable presence ready to illuminate the digital pop stage.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-2 font-mono text-[11px] text-iceLight">
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15">#DAYLUX</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15">#MiniALLDAY</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15">#WICKED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. MEMBERS SECTION
+    ========================================================== -->
+    <section id="members" class="py-20 sm:py-28 px-5 sm:px-8 max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 reveal">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.26em] text-ice">02 // Artist Profiles</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl chrome-text mt-2">MEMBERS</h2>
+        </div>
+        <p class="font-mono text-xs text-chromeMid max-w-xs">
+          Click any card to open the full profile. Edit names, photos, and info inside <code class="text-ice">SITE_CONFIG</code>.
+        </p>
+      </div>
+
+      <!-- Member Cards Grid (populated by JS) -->
+      <div id="membersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- =========================================================
+         5. GROUP COVER: WICKED
+    ========================================================== -->
+    <section id="cover" class="py-20 sm:py-28 px-5 sm:px-8 max-w-7xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.26em] text-ice">03 // Debut Release</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl chrome-text mt-2">FIRST GROUP COVER</h2>
+      </div>
+
+      <div class="glass-card rounded-[2rem] p-6 sm:p-10 lg:p-12 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Holographic Cover + Vinyl Disc -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-64 h-64 sm:w-80 sm:h-80">
+              <!-- Spinning Chrome Vinyl behind sleeve -->
+              <div id="wickedVinyl" class="absolute inset-2 -right-8 sm:-right-12 rounded-full bg-gradient-to-tr from-obsidian via-slate-700 to-chrome border border-white/30 flex items-center justify-center animate-vinyl vinyl-paused shadow-2xl">
+                <div class="w-1/2 h-1/2 rounded-full border border-white/20 flex items-center justify-center">
+                  <div class="w-12 h-12 rounded-full bg-gradient-to-br from-ice via-white to-chromeDark flex items-center justify-center">
+                    <div class="w-3 h-3 rounded-full bg-obsidian"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Glossy Holographic Sleeve -->
+              <div class="relative z-10 w-full h-full rounded-3xl holo-surface border border-white/40 p-6 flex flex-col justify-between shadow-2xl">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-white/90">DAYLUX • 01</span>
+                  <span class="text-white text-xl">✦</span>
+                </div>
+                <div class="text-center my-auto">
+                  <svg class="w-16 h-16 mx-auto mb-2 drop-shadow" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 4L38 26L60 32L38 38L32 60L26 38L4 32L26 26L32 4Z" fill="#FFFFFF"/>
+                  </svg>
+                  <p class="font-display font-black text-3xl sm:text-4xl tracking-[0.14em] text-white drop-shadow">WICKED</p>
+                  <p class="font-mono text-[10px] tracking-[0.22em] text-iceLight uppercase mt-1">Group Cover</p>
+                </div>
+                <div class="flex items-center justify-between font-mono text-[10px] text-white/80">
+                  <span>MINI ALLDAY</span>
+                  <span>2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Track Info & Visual Teaser Player -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <span id="coverStatusBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ice/15 border border-ice/40 font-mono text-[11px] uppercase tracking-widest text-iceLight mb-4">
+                <span class="w-2 h-2 rounded-full bg-ice animate-pulse"></span>
+                Coming Soon / In Preparation
+              </span>
+              <h3 id="coverTitle" class="font-display font-black text-4xl sm:text-6xl chrome-text tracking-[0.1em]">WICKED</h3>
+              <p id="coverSubtitle" class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-chromeMid mt-2">
+                First Official Group Cover • DAYLUX
+              </p>
+            </div>
+
+            <p id="coverNotes" class="text-chromeMid text-sm sm:text-base leading-relaxed">
+              The debut group cover era brings fierce Y2K pop energy, chrome-inspired styling, and synchronized performance. Update release dates, streaming links, and teaser notes anytime in <code class="text-ice">SITE_CONFIG.groupCover</code>.
+            </p>
+
+            <!-- Teaser Player Aesthetic UI -->
+            <div class="rounded-2xl bg-obsidian/70 border border-white/15 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
+              <button id="teaserToggleBtn" class="w-12 h-12 shrink-0 rounded-full btn-chrome flex items-center justify-center" aria-label="Toggle teaser visual player">
+                <svg id="playIcon" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+                <svg id="pauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+                </svg>
+              </button>
+
+              <div class="flex-1 w-full text-center sm:text-left">
+                <div class="flex items-center justify-between text-xs font-mono mb-1.5">
+                  <span class="text-white">WICKED (Visual Teaser Preview)</span>
+                  <span id="playerStateText" class="text-ice">STANDBY</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div id="teaserProgress" class="h-full w-1/4 bg-gradient-to-r from-white via-ice to-iceBright rounded-full transition-all duration-500"></div>
+                </div>
+              </div>
+
+              <!-- Animated Equalizer Bars -->
+              <div id="eqContainer" class="flex items-end gap-1 h-8 px-2" aria-hidden="true">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. SOLO PROJECTS
+    ========================================================== -->
+    <section id="solo" class="py-20 sm:py-28 px-5 sm:px-8 max-w-7xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.26em] text-ice">04 // Individual Stages</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl chrome-text mt-2">SOLO PROJECTS</h2>
+        <p class="text-chromeMid text-sm sm:text-base mt-3 max-w-xl mx-auto">
+          Each DAYLUX member gets a dedicated solo pop track slot. Update titles, cover artwork, and status inside <code class="text-ice">SITE_CONFIG.soloProjects</code>.
+        </p>
+      </div>
+
+      <!-- Solo Cards Grid (populated by JS) -->
+      <div id="soloGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- =========================================================
+         7. SCHEDULE
+    ========================================================== -->
+    <section id="schedule" class="py-20 sm:py-28 px-5 sm:px-8 max-w-5xl mx-auto">
+      <div class="text-center mb-10 reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.26em] text-ice">05 // Official Timeline</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl chrome-text mt-2">SCHEDULE</h2>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 reveal" id="scheduleFilters">
+        <button data-filter="all" class="schedule-tab px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider btn-chrome font-bold">All</button>
+        <button data-filter="release" class="schedule-tab px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider btn-outline-ice">Cover Releases</button>
+        <button data-filter="practice" class="schedule-tab px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider btn-outline-ice">Practice Updates</button>
+        <button data-filter="announcement" class="schedule-tab px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider btn-outline-ice">Announcements</button>
+      </div>
+
+      <!-- Timeline List (populated by JS) -->
+      <div id="scheduleList" class="space-y-4 reveal"></div>
+    </section>
+
+    <!-- =========================================================
+         8. GALLERY
+    ========================================================== -->
+    <section id="gallery" class="py-20 sm:py-28 px-5 sm:px-8 max-w-7xl mx-auto">
+      <div class="text-center mb-10 reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.26em] text-ice">06 // Visual Archive</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl chrome-text mt-2">GALLERY</h2>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 reveal" id="galleryFilters">
+        <button data-filter="all" class="gallery-tab px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider btn-chrome font-bold">All</button>
+        <button data-filter="member" class="gallery-tab px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider btn-outline-ice">Member Pictures</button>
+        <button data-filter="group" class="gallery-tab px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider btn-outline-ice">Group Pictures</button>
+        <button data-filter="concept" class="gallery-tab px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider btn-outline-ice">Concept Photos</button>
+      </div>
+
+      <!-- Gallery Grid (populated by JS) -->
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal"></div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       9. FOOTER
+  ========================================================== -->
+  <footer class="relative z-10 border-t border-white/15 bg-obsidian/80 backdrop-blur-lg mt-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+        <!-- Brand -->
+        <div class="text-center md:text-left">
+          <span class="font-display font-black text-2xl tracking-[0.2em] chrome-text">DAYLUX</span>
+          <p class="font-mono text-xs text-iceLight/80 uppercase tracking-[0.2em] mt-1">Mini ALLDAY PROJECT</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="flex flex-wrap justify-center gap-5 font-mono text-xs uppercase tracking-wider text-chromeMid">
+          <a href="#home" class="hover:text-white">Home</a>
+          <a href="#about" class="hover:text-white">About</a>
+          <a href="#members" class="hover:text-white">Members</a>
+          <a href="#cover" class="hover:text-white">WICKED</a>
+          <a href="#solo" class="hover:text-white">Solo</a>
+          <a href="#schedule" class="hover:text-white">Schedule</a>
+          <a href="#gallery" class="hover:text-white">Gallery</a>
+        </div>
+
+        <!-- Back to Top -->
+        <a href="#home" class="px-5 py-2.5 rounded-full btn-outline-ice font-mono text-xs uppercase tracking-wider">
+          ↑ Top
+        </a>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-chromeDark">
+        <p>© 2026 DAYLUX — Mini ALLDAY PROJECT. All rights reserved.</p>
+        <p>Built with glossy Y2K cyber-pop energy ✦</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODALS: Member Detail / Gallery Lightbox / Edit Instructions
+  ========================================================== -->
+  <!-- Member Profile Modal -->
+  <div id="memberModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-8 relative">
+      <button id="closeMemberModal" class="absolute top-4 right-4 w-9 h-9 rounded-full btn-outline-ice flex items-center justify-center" aria-label="Close member profile">✕</button>
+      <div id="memberModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="glass-card rounded-3xl max-w-2xl w-full p-5 sm:p-6 relative">
+      <button id="closeLightboxModal" class="absolute top-4 right-4 w-9 h-9 rounded-full btn-outline-ice flex items-center justify-center z-10" aria-label="Close lightbox">✕</button>
+      <div id="lightboxContent"></div>
+    </div>
+  </div>
+
+  <!-- Edit Info / Config Guide Modal -->
+  <div id="configModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card rounded-3xl max-w-xl w-full p-6 sm:p-8 relative">
+      <button id="closeConfigModal" class="absolute top-4 right-4 w-9 h-9 rounded-full btn-outline-ice flex items-center justify-center" aria-label="Close edit guide">✕</button>
+      <span class="font-mono text-xs uppercase tracking-widest text-ice">Owner Quick Guide</span>
+      <h3 class="font-display font-bold text-2xl text-white mt-1 mb-4">How to Update DAYLUX Info</h3>
+      <ol class="space-y-3 text-sm text-chromeMid list-decimal list-inside leading-relaxed">
+        <li>Open <code class="text-ice">index.html</code> in any text editor or directly on GitHub.</li>
+        <li>Scroll to the top of the <code class="text-ice">&lt;script&gt;</code> tag and find <code class="text-white">const SITE_CONFIG = { ... }</code>.</li>
+        <li>Replace the editable text slots (stage names, positions, birthdays, nationalities, solo track titles, and schedule dates).</li>
+        <li>To add real photos, paste an image link (e.g., <code class="text-ice">images/member1.jpg</code>) into any <code class="text-ice">photoUrl</code> or <code class="text-ice">imageUrl</code> field. Leave it empty (<code class="text-ice">""</code>) to keep the sleek chrome Y2K placeholder graphic!</li>
+        <li>Save and push to GitHub Pages—your updates appear automatically.</li>
+      </ol>
+      <div class="mt-6 text-right">
+        <button id="gotItConfigBtn" class="px-6 py-2.5 rounded-full btn-chrome font-mono text-xs font-bold uppercase tracking-wider">Got it ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CENTRALIZED SITE CONFIGURATION & INTERACTIVITY
+  ========================================================== -->
+  <script>
+    /**
+     * ==========================================================
+     *  EDIT EVERYTHING FOR DAYLUX RIGHT HERE (SITE_CONFIG)
+     *  Leave photoUrl/imageUrl as "" to show crisp Y2K SVG art.
+     *  To use your own photos, upload them to your GitHub repo
+     *  (e.g. "images/member1.jpg") and paste the path below.
+     * ==========================================================
+     */
+    const SITE_CONFIG = {
+      groupName: "DAYLUX",
+      projectTag: "Mini ALLDAY PROJECT • Official Debut Era",
+      heroWelcome: "WELCOME TO THE DAYLUX UNIVERSE",
+      heroSubtitle: "Your new generation of pop",
+
+      about: {
+        intro: "DAYLUX is the official Mini ALLDAY PROJECT bringing together futuristic Y2K aesthetics, glossy digital fashion, and high-energy pop performance. Designed as a bold next-generation group, DAYLUX blends nostalgic 2000s sparkle with sleek modern artistry.",
+        concept: "Liquid chrome textures, starry cyber-UI visuals, icy blue glow, and confident pop-star charm define the DAYLUX visual universe.",
+        identity: "Combining the warmth of daylight with the luminous brilliance of \"Lux\", DAYLUX represents a bright, unstoppable presence ready to illuminate the digital pop stage."
+      },
+
+      officialColors: [
+        { name: "Chrome Silver", hex: "#CBD5E1" },
+        { name: "Obsidian Black", hex: "#05070B" },
+        { name: "Icy Blue", hex: "#7DD3FC" },
+        { name: "Pure White", hex: "#FFFFFF" }
+      ],
+
+      // Add, remove, or edit members here anytime
+      members: [
+        {
+          id: "m1",
+          code: "01",
+          stageName: "[Edit Stage Name]",
+          position: "[Edit Position]",
+          birthday: "[DD / MM / YYYY]",
+          nationality: "[Edit Nationality]",
+          repColorName: "[Edit Color]",
+          repColorHex: "#7DD3FC",
+          bio: "Editable member introduction. Share your favorite vibe, specialty, or message for fans here.",
+          photoUrl: ""
+        },
+        {
+          id: "m2",
+          code: "02",
+          stageName: "[Edit Stage Name]",
+          position: "[Edit Position]",
+          birthday: "[DD / MM / YYYY]",
+          nationality: "[Edit Nationality]",
+          repColorName: "[Edit Color]",
+          repColorHex: "#CBD5E1",
+          bio: "Editable member introduction. Share your favorite vibe, specialty, or message for fans here.",
+          photoUrl: ""
+        },
+        {
+          id: "m3",
+          code: "03",
+          stageName: "[Edit Stage Name]",
+          position: "[Edit Position]",
+          birthday: "[DD / MM / YYYY]",
+          nationality: "[Edit Nationality]",
+          repColorName: "[Edit Color]",
+          repColorHex: "#BAE6FD",
+          bio: "Editable member introduction. Share your favorite vibe, specialty, or message for fans here.",
+          photoUrl: ""
+        },
+        {
+          id: "m4",
+          code: "04",
+          stageName: "[Edit Stage Name]",
+          position: "[Edit Position]",
+          birthday: "[DD / MM / YYYY]",
+          nationality: "[Edit Nationality]",
+          repColorName: "[Edit Color]",
+          repColorHex: "#E2E8F0",
+          bio: "Editable member introduction. Share your favorite vibe, specialty, or message for fans here.",
+          photoUrl: ""
+        }
+      ],
+
+      groupCover: {
+        title: "WICKED",
+        subtitle: "First Official Group Cover • DAYLUX",
+        status: "Coming Soon / In Preparation",
+        notes: "The debut group cover era brings fierce Y2K pop energy, chrome-inspired styling, and synchronized performance. Update release dates, streaming links, and teaser notes anytime in SITE_CONFIG.groupCover."
+      },
+
+      // Each member's individual solo pop song slot
+      soloProjects: [
+        {
+          memberLabel: "Member 01",
+          songTitle: "[Solo Track Title — TBD]",
+          status: "In Preparation",
+          accent: "linear-gradient(135deg, #0B0F17 0%, #38BDF8 60%, #FFFFFF 100%)",
+          coverUrl: ""
+        },
+        {
+          memberLabel: "Member 02",
+          songTitle: "[Solo Track Title — TBD]",
+          status: "In Preparation",
+          accent: "linear-gradient(135deg, #0B0F17 0%, #94A3B8 55%, #E2E8F0 100%)",
+          coverUrl: ""
+        },
+        {
+          memberLabel: "Member 03",
+          songTitle: "[Solo Track Title — TBD]",
+          status: "Coming Soon",
+          accent: "linear-gradient(135deg, #05070B 0%, #7DD3FC 50%, #BAE6FD 100%)",
+          coverUrl: ""
+        },
+        {
+          memberLabel: "Member 04",
+          songTitle: "[Solo Track Title — TBD]",
+          status: "Coming Soon",
+          accent: "linear-gradient(135deg, #1E293B 0%, #CBD5E1 65%, #7DD3FC 100%)",
+          coverUrl: ""
+        }
+      ],
+
+      // Categories: "release" | "practice" | "announcement"
+      schedule: [
+        {
+          date: "[DATE TBD]",
+          category: "announcement",
+          categoryLabel: "Announcement",
+          title: "DAYLUX Official Website Launch",
+          detail: "Welcome to the DAYLUX Universe — official hub for Mini ALLDAY PROJECT updates.",
+          status: "LIVE"
+        },
+        {
+          date: "[DATE TBD]",
+          category: "practice",
+          categoryLabel: "Practice Update",
+          title: "WICKED Dance & Vocal Rehearsal",
+          detail: "Studio practice sessions and choreography polishing for the first official group cover.",
+          status: "IN PROGRESS"
+        },
+        {
+          date: "[DATE TBD]",
+          category: "release",
+          categoryLabel: "Cover Release",
+          title: "First Group Cover: WICKED",
+          detail: "Official performance and audio release slot. Update exact release date here.",
+          status: "UPCOMING"
+        },
+        {
+          date: "[DATE TBD]",
+          category: "release",
+          categoryLabel: "Cover Release",
+          title: "Solo Project Teaser Series",
+          detail: "Individual solo pop track reveals for each member of DAYLUX.",
+          status: "PLANNED"
+        }
+      ],
+
+      // Categories: "member" | "group" | "concept"
+      gallery: [
+        { title: "DAYLUX Chrome Emblem", category: "concept", label: "Concept Photo", caption: "Official Y2K liquid chrome visual concept.", imageUrl: "" },
+        { title: "Group Formation Frame", category: "group", label: "Group Picture", caption: "Replace with your official group photoshoot.", imageUrl: "" },
+        { title: "Member 01 Portrait Slot", category: "member", label: "Member Picture", caption: "Editable portrait frame for Member 01.", imageUrl: "" },
+        { title: "WICKED Era Aesthetic", category: "concept", label: "Concept Photo", caption: "Icy blue & obsidian stage moodboard.", imageUrl: "" },
+        { title: "Member 02 Portrait Slot", category: "member", label: "Member Picture", caption: "Editable portrait frame for Member 02.", imageUrl: "" },
+        { title: "Backstage Practice Snap", category: "group", label: "Group Picture", caption: "Replace with rehearsal or studio snapshots.", imageUrl: "" }
+      ]
+    };
+
+    // --- Helper: Build Y2K SVG Placeholder Portrait ---
+    function getChromeAvatarSVG(label) {
+      return `
+        <svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-${label}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0B0F17"/>
+              <stop offset="55%" stop-color="#1E293B"/>
+              <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+            <linearGradient id="sil-${label}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+              <stop offset="55%" stop-color="#7DD3FC" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.25"/>
+            </linearGradient>
+          </defs>
+          <rect width="240" height="280" fill="url(#bg-${label})"/>
+          <circle cx="120" cy="110" r="80" fill="#7DD3FC" opacity="0.14"/>
+          <path d="M190 42L194 56L208 60L194 64L190 78L186 64L172 60L186 56L190 42Z" fill="#BAE6FD" opacity="0.85"/>
+          <circle cx="120" cy="108" r="36" fill="url(#sil-${label})"/>
+          <path d="M52 248C56 196 84 166 120 166C156 166 184 196 188 248" fill="url(#sil-${label})"/>
+          <text x="120" y="264" text-anchor="middle" fill="#E2E8F0" font-family="Orbitron, sans-serif" font-size="11" letter-spacing="3">DAYLUX ${label}</text>
+        </svg>
+      `;
+    }
+
+    // --- Populate Starfield ---
+    function initStarfield() {
+      const container = document.getElementById('starfield');
+      for (let i = 0; i < 28; i++) {
+        const star = document.createElement('div');
+        star.className = 'absolute animate-twinkle';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = (Math.random() * 4).toFixed(2) + 's';
+        const size = Math.random() > 0.7 ? 14 : 7;
+        star.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="#BAE6FD" opacity="0.65"/></svg>`;
+        container.appendChild(star);
+      }
+    }
+
+    // --- Render Official Colors ---
+    function renderColors() {
+      const grid = document.getElementById('officialColorsGrid');
+      grid.innerHTML = SITE_CONFIG.officialColors.map(c => `
+        <div class="rounded-2xl p-3 bg-white/5 border border-white/10 text-center">
+          <div class="w-full h-12 rounded-xl mb-2 border border-white/25" style="background:${c.hex};"></div>
+          <p class="font-semibold text-xs text-white">${c.name}</p>
+          <p class="font-mono text-[10px] text-chromeDark mt-0.5">${c.hex}</p>
+        </div>
+      `).join('');
+    }
+
+    // --- Render Members ---
+    function renderMembers() {
+      const grid = document.getElementById('membersGrid');
+      grid.innerHTML = SITE_CONFIG.members.map(m => `
+        <article class="glass-card rounded-3xl overflow-hidden cursor-pointer group flex flex-col" onclick="openMemberModal('${m.id}')">
+          <div class="relative aspect-[4/5] bg-midnight overflow-hidden">
+            ${m.photoUrl
+              ? `<img src="${m.photoUrl}" alt="${m.stageName}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>`
+              : getChromeAvatarSVG(m.code)
+            }
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/70 backdrop-blur border border-white/20 font-mono text-[10px] text-iceLight">
+              NO.${m.code}
+            </div>
+            <div class="absolute top-3 right-3 w-4 h-4 rounded-full border border-white shadow" style="background:${m.repColorHex}" title="Representative Color: ${m.repColorName}"></div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-lg text-white group-hover:text-iceLight transition-colors">${m.stageName}</h3>
+              <p class="font-mono text-[11px] text-ice uppercase tracking-wider mt-1">${m.position}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 space-y-1.5 font-mono text-[11px] text-chromeMid">
+              <div class="flex justify-between"><span>Birthday</span><span class="text-white">${m.birthday}</span></div>
+              <div class="flex justify-between"><span>Nationality</span><span class="text-white">${m.nationality}</span></div>
+              <div class="flex justify-between items-center">
+                <span>Color</span>
+                <span class="inline-flex items-center gap-1.5 text-white">
+                  <span class="w-2.5 h-2.5 rounded-full border border-white/40" style="background:${m.repColorHex}"></span>
+                  ${m.repColorName}
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // --- Open Member Modal ---
+    function openMemberModal(id) {
+      const m = SITE_CONFIG.members.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('memberModalContent').innerHTML = `
+        <div class="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
+          <div class="w-32 h-40 rounded-2xl overflow-hidden border border-white/25 shrink-0">
+            ${m.photoUrl ? `<img src="${m.photoUrl}" alt="${m.stageName}" class="w-full h-full object-cover"/>` : getChromeAvatarSVG(m.code)}
+          </div>
+          <div class="text-center sm:text-left">
+            <span class="font-mono text-xs text-ice uppercase tracking-widest">DAYLUX • MEMBER ${m.code}</span>
+            <h3 class="font-display font-bold text-2xl text-white mt-1">${m.stageName}</h3>
+            <p class="font-mono text-xs text-chromeMid uppercase mt-1">${m.position}</p>
+            <p class="text-sm text-chromeMid leading-relaxed mt-3">${m.bio}</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-white/10 font-mono text-[11px] text-center">
+          <div class="rounded-xl bg-white/5 p-3"><span class="block text-chromeDark mb-1">Birthday</span><span class="text-white">${m.birthday}</span></div>
+          <div class="rounded-xl bg-white/5 p-3"><span class="block text-chromeDark mb-1">Nationality</span><span class="text-white">${m.nationality}</span></div>
+          <div class="rounded-xl bg-white/5 p-3"><span class="block text-chromeDark mb-1">Color</span><span class="text-white">${m.repColorName}</span></div>
+        </div>
+      `;
+      const modal = document.getElementById('memberModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // --- Render Solo Projects ---
+    function renderSoloProjects() {
+      const grid = document.getElementById('soloGrid');
+      grid.innerHTML = SITE_CONFIG.soloProjects.map((s, idx) => `
+        <article class="glass-card rounded-3xl p-4 flex flex-col">
+          <div class="aspect-square rounded-2xl holo-surface border border-white/25 mb-4 overflow-hidden flex flex-col justify-between p-4" style="background:${s.accent}">
+            ${s.coverUrl
+              ? `<img src="${s.coverUrl}" alt="${s.songTitle}" class="w-full h-full object-cover rounded-xl"/>`
+              : `
+                <div class="flex justify-between font-mono text-[10px] text-white/90">
+                  <span>SOLO 0${idx + 1}</span>
+                  <span>✦</span>
+                </div>
+                <div class="text-center">
+                  <p class="font-display font-bold text-lg text-white drop-shadow">${s.memberLabel}</p>
+                  <p class="font-mono text-[10px] text-white/80 tracking-widest uppercase mt-1">Pop Single</p>
+                </div>
+                <div class="font-mono text-[10px] text-white/75 text-right">DAYLUX</div>
+              `
+            }
+          </div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-ice">${s.memberLabel}</span>
+          <h3 class="font-display font-bold text-base text-white mt-1">${s.songTitle}</h3>
+          <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[10px] text-iceLight">${s.status}</span>
+            <span class="text-ice text-sm">✧</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // --- Render Schedule ---
+    function renderSchedule(filter = 'all') {
+      const list = document.getElementById('scheduleList');
+      const items = filter === 'all' ? SITE_CONFIG.schedule : SITE_CONFIG.schedule.filter(i => i.category === filter);
+      list.innerHTML = items.map(item => `
+        <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="font-mono text-xs text-ice bg-ice/10 border border-ice/30 rounded-xl px-3.5 py-2 text-center sm:min-w-[120px]">
+              ${item.date}
+            </div>
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-chromeDark">${item.categoryLabel}</span>
+              <h3 class="font-display font-bold text-base sm:text-lg text-white">${item.title}</h3>
+              <p class="text-xs sm:text-sm text-chromeMid mt-0.5">${item.detail}</p>
+            </div>
+          </div>
+          <span class="self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-white/10 border border-white/20 font-mono text-[10px] uppercase tracking-wider text-white">
+            ${item.status}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    // --- Render Gallery ---
+    function renderGallery(filter = 'all') {
+      const grid = document.getElementById('galleryGrid');
+      const items = filter === 'all' ? SITE_CONFIG.gallery : SITE_CONFIG.gallery.filter(i => i.category === filter);
+      grid.innerHTML = items.map((g, idx) => `
+        <article class="glass-card rounded-3xl overflow-hidden cursor-pointer group" onclick="openLightbox(${SITE_CONFIG.gallery.indexOf(g)})">
+          <div class="aspect-[4/3] holo-surface relative flex items-center justify-center p-6">
+            ${g.imageUrl
+              ? `<img src="${g.imageUrl}" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>`
+              : `
+                <div class="text-center">
+                  <svg class="w-12 h-12 mx-auto mb-2 opacity-90" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 4L38 26L60 32L38 38L32 60L26 38L4 32L26 26L32 4Z" fill="#FFFFFF"/>
+                  </svg>
+                  <p class="font-display font-bold text-sm text-white tracking-widest uppercase">${g.label}</p>
+                  <p class="font-mono text-[10px] text-white/75 mt-1">FRAME 0${idx + 1}</p>
+                </div>
+              `
+            }
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <div>
+              <h3 class="font-semibold text-sm text-white">${g.title}</h3>
+              <p class="font-mono text-[10px] text-chromeDark uppercase mt-0.5">${g.label}</p>
+            </div>
+            <span class="text-ice text-lg">↗</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openLightbox(index) {
+      const g = SITE_CONFIG.gallery[index];
+      if (!g) return;
+      document.getElementById('lightboxContent').innerHTML = `
+        <div class="aspect-[4/3] rounded-2xl holo-surface flex items-center justify-center mb-4 overflow-hidden">
+          ${g.imageUrl
+            ? `<img src="${g.imageUrl}" alt="${g.title}" class="w-full h-full object-cover"/>`
+            : `<div class="text-center p-6"><p class="font-display font-bold text-2xl text-white">${g.title}</p><p class="font-mono text-xs text-iceLight mt-2">Add your image URL in SITE_CONFIG.gallery</p></div>`
+          }
+        </div>
+        <span class="font-mono text-[10px] uppercase tracking-widest text-ice">${g.label}</span>
+        <h3 class="font-display font-bold text-xl text-white mt-1">${g.title}</h3>
+        <p class="text-sm text-chromeMid mt-1">${g.caption}</p>
+      `;
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // --- Event Listeners & Init ---
+    document.addEventListener('DOMContentLoaded', () => {
+      initStarfield();
+      renderColors();
+      renderMembers();
+      renderSoloProjects();
+      renderSchedule();
+      renderGallery();
+
+      // Apply hero/about/cover text from SITE_CONFIG
+      document.getElementById('heroTag').textContent = SITE_CONFIG.projectTag;
+      document.getElementById('heroWelcome').textContent = SITE_CONFIG.heroWelcome;
+      document.getElementById('heroSubtitle').textContent = SITE_CONFIG.heroSubtitle;
+      document.getElementById('aboutIntro').textContent = SITE_CONFIG.about.intro;
+      document.getElementById('aboutConcept').textContent = SITE_CONFIG.about.concept;
+      document.getElementById('aboutIdentity').textContent = SITE_CONFIG.about.identity;
+      document.getElementById('coverTitle').textContent = SITE_CONFIG.groupCover.title;
+      document.getElementById('coverSubtitle').textContent = SITE_CONFIG.groupCover.subtitle;
+      document.getElementById('coverStatusBadge').innerHTML = `<span class="w-2 h-2 rounded-full bg-ice animate-pulse"></span>${SITE_CONFIG.groupCover.status}`;
+      document.getElementById('coverNotes').textContent = SITE_CONFIG.groupCover.notes;
+
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Visual Teaser Player toggle
+      let playing = false;
+      document.getElementById('teaserToggleBtn').addEventListener('click', () => {
+        playing = !playing;
+        document.getElementById('playIcon').classList.toggle('hidden', playing);
+        document.getElementById('pauseIcon').classList.toggle('hidden', !playing);
+        document.getElementById('eqContainer').classList.toggle('eq-playing', playing);
+        document.getElementById('wickedVinyl').classList.toggle('vinyl-paused', !playing);
+        document.getElementById('playerStateText').textContent = playing ? 'PREVIEWING' : 'STANDBY';
+        document.getElementById('teaserProgress').style.width = playing ? '78%' : '25%';
+      });
+
+      // Filter buttons helper
+      document.querySelectorAll('.schedule-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.schedule-tab').forEach(b => {
+            b.classList.remove('btn-chrome', 'font-bold');
+            b.classList.add('btn-outline-ice');
+          });
+          btn.classList.add('btn-chrome', 'font-bold');
+          btn.classList.remove('btn-outline-ice');
+          renderSchedule(btn.dataset.filter);
+        });
+      });
+
+      document.querySelectorAll('.gallery-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.gallery-tab').forEach(b => {
+            b.classList.remove('btn-chrome', 'font-bold');
+            b.classList.add('btn-outline-ice');
+          });
+          btn.classList.add('btn-chrome', 'font-bold');
+          btn.classList.remove('btn-outline-ice');
+          renderGallery(btn.dataset.filter);
+        });
+      });
+
+      // Modals close logic
+      const closeModal = (id) => {
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      };
+      document.getElementById('closeMemberModal').onclick = () => closeModal('memberModal');
+      document.getElementById('closeLightboxModal').onclick = () => closeModal('lightboxModal');
+      document.getElementById('closeConfigModal').onclick = () => closeModal('configModal');
+      document.getElementById('gotItConfigBtn').onclick = () => closeModal('configModal');
+
+      const openConfig = () => {
+        mobileMenu.classList.add('hidden');
+        const el = document.getElementById('configModal');
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      };
+      document.getElementById('openConfigHelp').onclick = openConfig;
+      document.getElementById('openConfigHelpMobile').onclick = openConfig;
+
+      // Close modal on backdrop click
+      ['memberModal', 'lightboxModal', 'configModal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) closeModal(id);
+        });
+      });
+
+      // Smooth Scroll Reveal
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
+```
